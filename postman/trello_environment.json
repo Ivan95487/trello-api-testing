@@ -1,6 +1,7 @@
+
 {
   "id": "trello-api-testing-environment",
-  "name": "Trello API Environment",
+  "name": "Trello API Testing Environment",
   "values": [
     {
       "key": "URL",
@@ -21,14 +22,20 @@
       "enabled": true
     },
     {
-      "key": "cardId",
-      "value": "",
+      "key": "emptyNameCardId",
+      "value": "6ae3b46a73a026ac56a908af",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "moveCardId",
+      "value": "6ae3bea69991cfa86157e0bd",
       "type": "default",
       "enabled": true
     },
     {
       "key": "listId",
-      "value": "",
+      "value": "6ae3b3faa792f47f919a1104",
       "type": "default",
       "enabled": true
     }
