@@ -32,7 +32,7 @@ The project covers the following testing areas:
 
 ## Postman Collection
 
-The Postman collection contains API requests for:
+The Postman collection currently contains the following requests:
 
 | Request | HTTP Method | Purpose |
 |---|---|---|
@@ -40,6 +40,24 @@ The Postman collection contains API requests for:
 | Update card list | PUT | Verify that a card can be moved to another list |
 
 Automated tests validate HTTP status codes, response data, card identifiers, and list assignment.
+
+## Test Documentation
+
+Test scenarios are documented in Jira and summarized in:
+
+- `screenshots/jira-test-cases.md` — overview of test case coverage.
+- `screenshots/Jira_example_TC.png` — example of a Jira test case.
+- `screenshots/Jira_full_TC.png` — additional Jira test case evidence.
+
+## Bug Reporting
+
+The project includes a documented issue:
+
+- **BUG-01** — Trello API accepts an empty card name when updating an existing card.
+
+The full report is available in `bug-reports/BUG-01-empty-card-name.md`.
+
+Screenshots documenting the observed behavior are stored in `screenshots/bug-reports/`.
 
 ## Project Structure
 
@@ -54,34 +72,4 @@ trello-api-testing/
 │   └── BUG-01-empty-card-name.md
 │
 ├── screenshots/
-│   ├── board-before-after/
-│   ├── bug-reports/
-│   ├── Jira_example_TC.png
-│   ├── Jira_full_TC.png
-│   ├── jira-test-cases.md
-│   └── postman.png
-│
-└── README.md
-```
-
-## Environment Configuration
-
-The project uses Postman environment variables:
-
-| Variable | Description |
-|---|---|
-| `URL` | Trello API base URL |
-| `key` | Trello API key |
-| `token` | Trello API token |
-| `emptyNameCardId` | ID of the test card used for BUG-01 |
-| `moveCardId` | ID of the card used for the list update test |
-| `listId` | Destination list ID |
-
-The environment template does not contain real authentication credentials.
-
-## How to Run
-
-1. Download or clone this repository.
-2. Import `trello_api-testing.json` into Postman.
-3. Import `trello_environment.json` as a Postman environment.
-4. Configure your own API key and token
+│  
