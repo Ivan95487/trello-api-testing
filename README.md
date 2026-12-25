@@ -1,36 +1,78 @@
-# trello-api-testing
-Trello API Testing — QA Portfolio
-About the Project
-This is a beginner QA portfolio project focused on testing Trello REST API functionality.
-The project demonstrates basic skills in API testing, test case design, test documentation, and working with testing tools.
-Tools Used
-Postman — API requests and automated checks
-Jira — test case management
-GitHub — project documentation and version control
-Trello API — application under test
-Project Structure
+# Trello API Testing
+
+Учебный проект по тестированию REST API сервиса Trello с использованием Postman и Jira.
+
+## О проекте
+
+Цель проекта — изучить принципы тестирования REST API на практическом примере Trello.
+
+В рамках проекта выполнялись HTTP-запросы к API, проверялись ответы сервера, анализировалось поведение приложения и документировались обнаруженные проблемы.
+
+## Инструменты
+
+- **Postman** — отправка HTTP-запросов и проверка ответов API.
+- **Trello REST API** — тестируемый интерфейс.
+- **Jira / Xray** — управление тест-кейсами и документирование результатов.
+- **GitHub** — хранение проекта и тестовой документации.
+
+## Область тестирования
+
+В проекте рассматривались следующие операции:
+
+- Получение информации о карточках.
+- Создание и изменение карточек.
+- Работа с комментариями.
+- Удаление комментариев.
+- Проверка HTTP-статусов и содержимого ответов.
+- Проверка обработки некорректных входных данных.
+
+## Структура проекта
+
+```text
 trello-api-testing/
+│
 ├── postman/
-│   └── trello_api_postman_collection.json
-├── test-cases/
-│   └── test-cases.md
+│   └── trello_api-testing
+│
+├── bug-reports/
+│   └── BUG-01-empty-card-name.md
+│
 ├── screenshots/
-│   ├── jira-test-cases.md
-│   └── jira-test-cases.png
-└── README.md
-Test Coverage
-The project includes 10 designed test cases covering:
-Successful archiving of cards
-Empty lists
-Invalid list IDs
-Authorization
-Repeated requests
-Lists with one or many cards
-Data integrity of other lists
-Invalid HTTP methods
-Missing required parameters
-Test Execution
-Test cases have been designed in Jira.
-Postman automated checks have been added to the collection. Actual execution results will be documented separately.
-Project Status
-In progress.
+│   ├── board-before-after/
+│   ├── bug-reports/
+│   └── jira-test-cases.md
+│
+├── README.md
+└── Jira_example_TC.png
+```
+
+## Пример обнаруженного дефекта
+
+**BUG-01 — Некорректное поведение при изменении названия карточки на пустое значение.**
+
+Подробное описание, шаги воспроизведения и результаты проверки представлены в каталоге `bug-reports`.
+
+## Как воспроизвести проверки
+
+1. Создать собственную доску Trello.
+2. Получить API Key и Token.
+3. Импортировать Postman-коллекцию из каталога `postman`.
+4. Настроить необходимые переменные окружения.
+5. Выполнить запросы и проверить ответы API.
+
+Для работы с коллекцией необходимо использовать собственные учётные данные. Не публикуйте API Key и Token в открытом репозитории.
+
+## Результаты проекта
+
+В ходе работы получен практический опыт:
+
+- Работы с REST API.
+- Использования HTTP-методов GET, POST, PUT и DELETE.
+- Анализа HTTP-статусов и JSON-ответов.
+- Написания и выполнения тест-кейсов.
+- Составления баг-репортов.
+- Использования Postman и Jira.
+
+## Авторство
+
+Это учебный проект. Код, документация и тестовые материалы создавались с использованием помощи нейросети. Проверку работоспособности, выполнение тестовых сценариев и анализ результатов проводил автор проекта.
