@@ -1,0 +1,38 @@
+{
+  "id": "trello-api-testing-environment",
+  "name": "Trello API Environment",
+  "values": [
+    {
+      "key": "URL",
+      "value": "https://api.trello.com/1/",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "key",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "cardId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "listId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_using": "Postman"
+}
