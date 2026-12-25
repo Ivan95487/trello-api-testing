@@ -8,12 +8,12 @@
   },
   "item": [
     {
-      "name": "card",
+      "name": "BUG-01 - Update card with empty name",
       "request": {
         "method": "PUT",
         "header": [],
         "url": {
-          "raw": "https://api.trello.com/1/cards/6ae3b46a73a026ac56a908af?key={{key}}&token={{token}}",
+          "raw": "https://api.trello.com/1/cards/6ae3b46a73a026ac56a908af?key={{key}}&token={{token}}&name=",
           "protocol": "https",
           "host": [
             "api",
@@ -26,15 +26,19 @@
             "6ae3b46a73a026ac56a908af"
           ],
           "query": [
-            {
-              "key": "key",
-              "value": "{{key}}"
-            },
-            {
-              "key": "token",
-              "value": "{{token}}"
-            }
-          ]
+  {
+    "key": "key",
+    "value": "{{key}}"
+  },
+  {
+    "key": "token",
+    "value": "{{token}}"
+  },
+  {
+    "key": "name",
+    "value": ""
+  }
+]
         }
       },
       "response": []
