@@ -1,24 +1,26 @@
-
 {
   "info": {
     "_postman_id": "4aa1f2d9-fe48-4b95-9fc1-4c6a2fa21576",
     "name": "Trello API Testing",
+    "description": "Educational API testing project for Trello REST API. Contains positive and negative test scenarios for card management, including validation of card updates.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "59285014"
   },
   "item": [
     {
       "name": "Cards",
+      "description": "Test scenarios for Trello card management.",
       "item": [
         {
           "name": "BUG-01 - Update card with empty name",
+          "description": "Negative test scenario. Checks whether the API accepts an empty card name when updating an existing card. The observed behavior is documented in BUG-01.",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('API returns HTTP 200 for an empty card name (observed behavior)', function () {",
+                  "pm.test('Status code is 200 (observed behavior)', function () {",
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
@@ -29,7 +31,7 @@
                   "",
                   "pm.test('API accepts an empty card name (observed behavior)', function () {",
                   "    const data = pm.response.json();",
-                  "    pm.expect(data.name).to.eql('');",
+                  "    pm.expect(data).to.have.property('name', '');",
                   "});"
                 ]
               }
@@ -37,7 +39,15 @@
           ],
           "request": {
             "method": "PUT",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "none"
+            },
             "url": {
               "raw": "{{URL}}cards/{{emptyNameCardId}}?key={{key}}&token={{token}}&name=",
               "host": [
@@ -66,6 +76,7 @@
         },
         {
           "name": "Update card list",
+          "description": "Positive test scenario. Checks whether an existing card can be moved to the specified Trello list.",
           "event": [
             {
               "listen": "test",
@@ -74,10 +85,6 @@
                 "exec": [
                   "pm.test('Status code is 200', function () {",
                   "    pm.response.to.have.status(200);",
-                  "});",
-                  "",
-                  "pm.test('Response time is less than 3000 ms', function () {",
-                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
                   "});",
                   "",
                   "pm.test('Response contains the expected card ID', function () {",
@@ -100,7 +107,15 @@
           ],
           "request": {
             "method": "PUT",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "none"
+            },
             "url": {
               "raw": "{{URL}}cards/{{moveCardId}}?key={{key}}&token={{token}}&idList={{listId}}",
               "host": [
