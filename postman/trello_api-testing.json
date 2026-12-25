@@ -2,134 +2,132 @@
 {
   "info": {
     "_postman_id": "4aa1f2d9-fe48-4b95-9fc1-4c6a2fa21576",
-    "name": "TrelloApi",
+    "name": "Trello API Testing",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "59285014",
-    "_collection_link": "https://go.postman.co/collection/59285014-4aa1f2d9-fe48-4b95-9fc1-4c6a2fa21576?source=collection_link"
+    "_exporter_id": "59285014"
   },
   "item": [
     {
-      "name": "BUG-01 - Update card with empty name",
-      "event": [
+      "name": "Cards",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status code is 200', function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "pm.test('Response contains card ID', function () {",
-              "    const data = pm.response.json();",
-              "    pm.expect(data).to.have.property('id');",
-              "});",
-              "",
-              "pm.test('Card name is empty (observed behavior)', function () {",
-              "    const data = pm.response.json();",
-              "    pm.expect(data.name).to.eql('');",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "url": {
-          "raw": "https://api.trello.com/1/cards/6ae3b46a73a026ac56a908af?key={{key}}&token={{token}}&name=",
-          "protocol": "https",
-          "host": [
-            "api",
-            "trello",
-            "com"
-          ],
-          "path": [
-            "1",
-            "cards",
-            "6ae3b46a73a026ac56a908af"
-          ],
-          "query": [
+          "name": "BUG-01 - Update card with empty name",
+          "event": [
             {
-              "key": "key",
-              "value": "{{key}}"
-            },
-            {
-              "key": "token",
-              "value": "{{token}}"
-            },
-            {
-              "key": "name",
-              "value": ""
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('API returns HTTP 200 for an empty card name (observed behavior)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains the expected card ID', function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.id).to.eql(pm.environment.get('emptyNameCardId'));",
+                  "});",
+                  "",
+                  "pm.test('API accepts an empty card name (observed behavior)', function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.name).to.eql('');",
+                  "});"
+                ]
+              }
             }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Update card list",
-      "event": [
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}cards/{{emptyNameCardId}}?key={{key}}&token={{token}}&name=",
+              "host": [
+                "{{URL}}cards"
+              ],
+              "path": [
+                "{{emptyNameCardId}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "name",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Status code is 200', function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "pm.test('Response time is less than 3000 ms', function () {",
-              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
-              "});",
-              "",
-              "pm.test('Response contains card ID', function () {",
-              "    const data = pm.response.json();",
-              "    pm.expect(data).to.have.property('id');",
-              "});",
-              "",
-              "pm.test('Card has a name', function () {",
-              "    const data = pm.response.json();",
-              "    pm.expect(data.name).to.be.a('string').and.not.empty;",
-              "});",
-              "",
-              "pm.test('Card is assigned to the requested list', function () {",
-              "    const data = pm.response.json();",
-              "    const expectedListId = pm.request.url.query.get('idList');",
-              "    pm.expect(data.idList).to.eql(expectedListId);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "url": {
-          "raw": "{{URL}}cards/6ae3bea69991cfa86157e0bd?key={{key}}&token={{token}}&idList=6ae3b3faa792f47f919a1104",
-          "host": [
-            "{{URL}}cards"
-          ],
-          "path": [
-            "6ae3bea69991cfa86157e0bd"
-          ],
-          "query": [
+          "name": "Update card list",
+          "event": [
             {
-              "key": "key",
-              "value": "{{key}}"
-            },
-            {
-              "key": "token",
-              "value": "{{token}}"
-            },
-            {
-              "key": "idList",
-              "value": "6ae3b3faa792f47f919a1104"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response time is less than 3000 ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "pm.test('Response contains the expected card ID', function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.id).to.eql(pm.environment.get('moveCardId'));",
+                  "});",
+                  "",
+                  "pm.test('Card has a non-empty name', function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.name).to.be.a('string').and.not.empty;",
+                  "});",
+                  "",
+                  "pm.test('Card is assigned to the requested list', function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.idList).to.eql(pm.environment.get('listId'));",
+                  "});"
+                ]
+              }
             }
-          ]
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}cards/{{moveCardId}}?key={{key}}&token={{token}}&idList={{listId}}",
+              "host": [
+                "{{URL}}cards"
+              ],
+              "path": [
+                "{{moveCardId}}"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{key}}"
+                },
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                },
+                {
+                  "key": "idList",
+                  "value": "{{listId}}"
+                }
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     }
   ]
 }
