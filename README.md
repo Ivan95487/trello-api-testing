@@ -56,10 +56,12 @@ trello-api-testing/
 ├── screenshots/
 │   ├── board-before-after/
 │   ├── bug-reports/
-│   └── jira-test-cases.md
+│   ├── Jira_example_TC.png
+│   ├── Jira_full_TC.png
+│   ├── jira-test-cases.md
+│   └── postman.png
 │
-├── README.md
-└── Jira_example_TC.png
+└── README.md
 ```
 
 ## Environment Configuration
