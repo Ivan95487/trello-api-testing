@@ -1,75 +1,21 @@
-# Trello API Testing
+# Trello API: архивация всех карточек списка
 
-Educational QA project focused on testing the Trello REST API using Postman and Jira.
+Учебный проект по тестированию `POST /1/lists/{id}/archiveAllCards`.
 
-## Project Overview
+**Результат (29.12.2026):** 10 из 10 тест-кейсов пройдены, 153 проверки из 153, дефектов в `archiveAllCards` не найдено.
 
-The purpose of this project is to practice software testing principles through testing the Trello REST API.
+![Результаты прогона](screenshots/run-results.png)
 
-The project includes API request execution, response validation, test case design, exploratory testing, and bug reporting.
+## Что внутри
+- `postman/` — коллекция и пример окружения
+- `test-cases/` — 10 тест-кейсов
+- `bug-reports/` — BUG-01: карточку можно переименовать в пустую строку (отдельная проверка `PUT /1/cards/{id}`)
+- `screenshots/run-results.png` — результат прогона
+- `screenshots/Jira_full_TC.png`, `screenshots/Jira_example_TC.png` — доска и пример тест-кейса в Jira
 
-## Tools and Technologies
+## Как запустить
+1. Импортировать оба файла из `postman/` в Postman.
+2. Вписать свои `key` и `token` в окружение. Не экспортировать и не коммитить заполненный файл.
+3. Запустить всю коллекцию через Run collection.
 
-- **Postman** — API request execution and automated response validation.
-- **Trello REST API** — system under test.
-- **Jira / Xray** — test case management and defect documentation.
-- **GitHub** — version control and project documentation.
-- **JSON** — API request and response data format.
-
-## Scope of Testing
-
-The project covers the following testing areas:
-
-- Retrieving card information.
-- Creating and updating cards.
-- Moving cards between lists.
-- Working with card comments.
-- Deleting comments.
-- HTTP status code validation.
-- JSON response structure and data validation.
-- Negative testing and invalid input handling.
-- Authentication error handling.
-
-## Postman Collection
-
-The Postman collection currently contains the following requests:
-
-| Request | HTTP Method | Purpose |
-|---|---|---|
-| BUG-01 - Update card with empty name | PUT | Check API behavior when an empty card name is submitted |
-| Update card list | PUT | Verify that a card can be moved to another list |
-
-Automated tests validate HTTP status codes, response data, card identifiers, and list assignment.
-
-## Test Documentation
-
-Test scenarios are documented in Jira and summarized in:
-
-- `screenshots/jira-test-cases.md` — overview of test case coverage.
-- `screenshots/Jira_example_TC.png` — example of a Jira test case.
-- `screenshots/Jira_full_TC.png` — additional Jira test case evidence.
-
-## Bug Reporting
-
-The project includes a documented issue:
-
-- **BUG-01** — Trello API accepts an empty card name when updating an existing card.
-
-The full report is available in `bug-reports/BUG-01-empty-card-name.md`.
-
-Screenshots documenting the observed behavior are stored in `screenshots/bug-reports/`.
-
-## Project Structure
-
-```text
-trello-api-testing/
-│
-├── postman/
-│   ├── trello_api-testing.json
-│   └── trello_environment.json
-│
-├── bug-reports/
-│   └── BUG-01-empty-card-name.md
-│
-├── screenshots/
-│  
+Коллекция сама создаёт тестовую доску и удаляет её в конце.
