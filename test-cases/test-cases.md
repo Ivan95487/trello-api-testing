@@ -1,84 +1,18 @@
-Trello API — Test Cases
-Project overview
-This document contains test cases for testing the Trello API functionality for archiving all cards in a list.
-Testing type: API Testing
-Tool: Postman
-Test management: Jira
-Target functionality: Archive all cards in a Trello list.
-Test Cases
-TC-01 — Archive all cards in a list
-Priority: High
-Precondition: A list contains multiple cards.
-Steps:
-Send a request to archive all cards in the selected list.
-Check the response.
-Verify the cards’ archived status.
-Expected result: All cards in the selected list are archived successfully.
-TC-02 — Archive an empty list
-Priority: Medium
-Precondition: The list contains no cards.
-Steps:
-Send a request to archive all cards in the empty list.
-Check the response.
-Expected result: The request is processed without an unexpected server error.
-TC-03 — Invalid list ID
-Priority: High
-Precondition: An invalid list ID is available.
-Steps:
-Send the request using an invalid list ID.
-Check the response status and body.
-Expected result: The API returns an appropriate error response.
-TC-04 — Request without authorization
-Priority: High
-Precondition: No valid authorization credentials are provided.
-Steps:
-Remove the API key and token.
-Send the request.
-Expected result: The API rejects the unauthorized request.
-TC-05 — Archive an already archived list
-Priority: Medium
-Precondition: The list has already been archived.
-Steps:
-Send the archive request again.
-Check the response.
-Expected result: The API handles the repeated request without unexpected errors.
-TC-06 — Archive a list containing one card
-Priority: Medium
-Precondition: The list contains exactly one card.
-Steps:
-Send the archive request.
-Verify the card status.
-Expected result: The single card is archived successfully.
-TC-07 — Archive a list containing many cards
-Priority: Medium
-Precondition: The list contains 100 cards, if supported by the API.
-Steps:
-Send the archive request.
-Check the response.
-Verify the archived status of the cards.
-Expected result: All eligible cards are archived, subject to API limitations.
-TC-08 — Verify other lists are not affected
-Priority: High
-Precondition: The board contains multiple lists with cards.
-Steps:
-Send the archive request for one selected list.
-Check the cards in the other lists.
-Expected result: Cards in other lists remain unchanged.
-TC-09 — Invalid HTTP method
-Priority: Medium
-Precondition: The API endpoint is available.
-Steps:
-Send the request using an unsupported HTTP method.
-Check the response.
-Expected result: The API returns an appropriate error response.
-TC-10 — Missing list ID
-Priority: High
-Precondition: The request does not contain a list ID.
-Steps:
-Remove the required list ID.
-Send the request.
-Check the response.
-Expected result: The API returns an appropriate validation error.
-Execution Status
-Test execution: Not Run
-These test cases describe the planned checks. Actual execution results will be documented separately after running each test.
+# Тест-кейсы: POST /1/lists/{id}/archiveAllCards
+
+Шаги каждого кейса лежат в одноимённой папке коллекции: подготовка, действие, проверка.
+
+| ID | Название | Приоритет | Предусловие | Ожидаемый результат | Статус |
+|---|---|---|---|---|---|
+| TC-01 | Архивация всех карточек | High | в списке 3 карточки | 200, открытых карточек 0 | Passed |
+| TC-02 | Пустой список | Medium | список пуст | 200, ошибки нет | Passed |
+| TC-03 | Неверный ID списка | High | ID не существует | 400 или 404 | Passed |
+| TC-04 | Без авторизации | High | key и token не передаются | 401, карточка осталась | Passed |
+| TC-05 | Повторная архивация | Medium | карточки уже архивированы | 200, открытых карточек 0 | Passed |
+| TC-06 | Одна карточка | Medium | в списке 1 карточка | 200, открытых карточек 0 | Passed |
+| TC-07 | 100 карточек | Medium | в списке 100 карточек | 200, открытых карточек 0 | Passed |
+| TC-08 | Другие списки не затронуты | High | два списка с карточками | во втором списке карточка осталась | Passed |
+| TC-09 | Неверный HTTP-метод (GET) | Medium | в списке 1 карточка | 400, 404 или 405, карточка осталась | Passed |
+| TC-10 | Без ID списка | High | ID пропущен в пути | 400 или 404 | Passed |
+
+Прогон: 29.12.2026, Postman Collection Runner, реальный Trello API. 153 проверки: 153 passed, 0 failed.
